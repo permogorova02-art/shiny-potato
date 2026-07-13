@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Система, которая работает за тебя — Катя</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #1a1917;
+    --bg2: #211f1c;
+    --bg3: #272420;
+    --border: rgba(255,255,255,0.07);
+    --border2: rgba(255,255,255,0.12);
+    --text: #e8e2d8;
+    --text2: #9e9890;
+    --text3: #6b665f;
+    --accent: #c9b99a;
+    --accent2: #a89275;
+    --accent-dim: rgba(201,185,154,0.12);
+    --accent-dim2: rgba(201,185,154,0.06);
+    --gold: #d4a96a;
+    --gold-dim: rgba(212,169,106,0.1);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    font-weight: 300;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .display { font-family: 'Cormorant Garamond', serif; }
+
+  .container {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 80px 24px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 70% 50% at 50% 40%, rgba(201,185,154,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 28px;
+    font-weight: 400;
+  }
+
+  .hero-title {
+    font-size: clamp(44px, 8vw, 76px);
+    font-weight: 500;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    color: var(--text);
+    margin-bottom: 12px;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero-subtitle-big {
+    font-size: clamp(20px, 3.5vw, 28px);
+    font-weight: 400;
+    color: var(--accent2);
+    margin-bottom: 28px;
+    font-style: italic;
+    letter-spacing: 0.01em;
+  }
+
+  .hero-desc {
+    font-size: 15px;
+    color: var(--text2);
+    max-width: 520px;
+    margin: 0 auto 48px;
+    line-height: 1.8;
+  }
+
+  .hero-cta {
+    display: inline-block;
+    background: var(--accent);
+    color: #1a1917;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 16px 40px;
+    border-radius: 2px;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+  }
+
+  .hero-cta:hover { background: var(--gold); transform: translateY(-1px); }
+
+  .hero-note {
+    margin-top: 16px;
+    font-size: 12px;
+    color: var(--text3);
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: var(--text3);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .scroll-line {
+    width: 1px;
+    height: 36px;
+    background: linear-gradient(to bottom, var(--text3), transparent);
+    animation: scrollAnim 2s ease-in-out infinite;
+  }
+
+  @keyframes scrollAnim {
+    0%, 100% { opacity: 0.4; transform: scaleY(1); }
+    50% { opacity: 1; transform: scaleY(1.15); }
+  }
+
+  /* ── DIVIDER ── */
+  .divider {
+    width: 48px;
+    height: 1px;
+    background: var(--border2);
+    margin: 0 auto;
+  }
+
+  /* ── SECTIONS ── */
+  section { padding: 88px 0; }
+
+  section:nth-child(even) { background: var(--bg2); }
+
+  .section-label {
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent2);
+    margin-bottom: 16px;
+    font-weight: 400;
+  }
+
+  .section-title {
+    font-size: clamp(32px, 5vw, 48px);
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    color: var(--text);
+    margin-bottom: 20px;
+  }
+
+  .section-title em { font-style: italic; color: var(--accent); }
+
+  .section-body {
+    font-size: 15px;
+    color: var(--text2);
+    line-height: 1.85;
+    max-width: 560px;
+  }
+
+  /* ── ABOUT ── */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-top: 48px;
+  }
+
+  .about-cell {
+    background: var(--bg3);
+    padding: 28px 32px;
+  }
+
+  .about-cell-label {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text3);
+    margin-bottom: 8px;
+  }
+
+  .about-cell-value {
+    font-size: 15px;
+    color: var(--text);
+    line-height: 1.6;
+  }
+
+  .about-cell-value strong { color: var(--accent); font-weight: 400; }
+
+  /* ── FACELESS ── */
+  .faceless-intro {
+    margin-top: 40px;
+    padding: 32px;
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 4px 4px 0;
+    background: var(--accent-dim2);
+  }
+
+  .faceless-intro p {
+    font-size: 15px;
+    color: var(--text2);
+    line-height: 1.85;
+  }
+
+  .faceless-intro p + p { margin-top: 12px; }
+
+  /* ── FUNNEL ── */
+  .funnel-steps {
+    margin-top: 52px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .funnel-step {
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    gap: 0 24px;
+    position: relative;
+  }
+
+  .funnel-step + .funnel-step { margin-top: 0; }
+
+  .step-left {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .step-num {
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--border2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    color: var(--accent);
+    font-weight: 500;
+    flex-shrink: 0;
+    background: var(--bg3);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+  }
+
+  .step-line {
+    width: 1px;
+    flex: 1;
+    background: var(--border);
+    margin: 8px 0;
+    min-height: 32px;
+  }
+
+  .step-right {
+    padding: 4px 0 40px;
+  }
+
+  .step-tag {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent2);
+    margin-bottom: 6px;
+    font-weight: 400;
+  }
+
+  .step-title {
+    font-size: 20px;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 10px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+  }
+
+  .step-body {
+    font-size: 14px;
+    color: var(--text2);
+    line-height: 1.8;
+  }
+
+  /* ── PRODUCT ── */
+  .product-card {
+    margin-top: 52px;
+    border: 1px solid var(--border2);
+    border-radius: 6px;
+    overflow: hidden;
+    background: var(--bg3);
+  }
+
+  .product-header {
+    padding: 32px 36px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .product-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px;
+    font-weight: 500;
+    color: var(--text);
+    line-height: 1.2;
+    max-width: 380px;
+  }
+
+  .product-name em { font-style: italic; color: var(--accent); }
+
+  .product-price-block {
+    text-align: right;
+    flex-shrink: 0;
+  }
+
+  .product-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 38px;
+    font-weight: 500;
+    color: var(--gold);
+    line-height: 1;
+  }
+
+  .product-price-label {
+    font-size: 12px;
+    color: var(--text3);
+    margin-top: 4px;
+    letter-spacing: 0.05em;
+  }
+
+  .product-body { padding: 32px 36px; }
+
+  .product-subtitle {
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text3);
+    margin-bottom: 20px;
+  }
+
+  .product-items {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .product-item {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+
+  .product-item-icon {
+    width: 32px;
+    height: 32px;
+    border: 1px solid var(--border2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+    color: var(--accent);
+    font-size: 13px;
+    background: var(--accent-dim2);
+  }
+
+  .product-item-text { font-size: 14px; color: var(--text2); line-height: 1.7; }
+  .product-item-text strong { color: var(--text); font-weight: 500; }
+
+  /* ── CTA SECTION ── */
+  .cta-section {
+    padding: 100px 0;
+    text-align: center;
+  }
+
+  .cta-wrap {
+    max-width: 520px;
+    margin: 0 auto;
+  }
+
+  .cta-price-display {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 56px;
+    font-weight: 500;
+    color: var(--gold);
+    line-height: 1;
+    margin: 20px 0 6px;
+  }
+
+  .cta-price-sub {
+    font-size: 13px;
+    color: var(--text3);
+    margin-bottom: 36px;
+  }
+
+  .cta-btn {
+    display: inline-block;
+    width: 100%;
+    max-width: 400px;
+    background: var(--accent);
+    color: #1a1917;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    padding: 18px 32px;
+    border-radius: 2px;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+    cursor: pointer;
+    border: none;
+  }
+
+  .cta-btn:hover { background: var(--gold); transform: translateY(-2px); }
+
+  .cta-secure {
+    margin-top: 16px;
+    font-size: 12px;
+    color: var(--text3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .cta-secure::before {
+    content: '🔒';
+    font-size: 11px;
+  }
+
+  /* ── MODAL ── */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.75);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+
+  .modal-overlay.open { display: flex; }
+
+  .modal {
+    background: var(--bg3);
+    border: 1px solid var(--border2);
+    border-radius: 8px;
+    max-width: 440px;
+    width: 100%;
+    padding: 40px 36px 32px;
+    position: relative;
+    text-align: center;
+  }
+
+  .modal-close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    background: none;
+    border: none;
+    color: var(--text3);
+    font-size: 20px;
+    cursor: pointer;
+    line-height: 1;
+    padding: 4px 8px;
+    transition: color 0.15s;
+  }
+
+  .modal-close:hover { color: var(--text); }
+
+  .modal-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 12px;
+    line-height: 1.2;
+  }
+
+  .modal-desc {
+    font-size: 14px;
+    color: var(--text2);
+    line-height: 1.75;
+    margin-bottom: 28px;
+  }
+
+  .modal-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 28px;
+    text-align: left;
+  }
+
+  .modal-step {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  .modal-step-num {
+    width: 24px;
+    height: 24px;
+    border: 1px solid var(--border2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    color: var(--accent);
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .modal-step-text {
+    font-size: 13px;
+    color: var(--text2);
+    line-height: 1.6;
+  }
+
+  .modal-step-text strong { color: var(--text); font-weight: 500; }
+
+  .modal-tg-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    background: #2B5278;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 15px 24px;
+    border-radius: 4px;
+    text-decoration: none;
+    transition: background 0.2s;
+    letter-spacing: 0.02em;
+  }
+
+  .modal-tg-btn:hover { background: #3A6EA0; }
+
+  .modal-tg-btn svg { width: 20px; height: 20px; flex-shrink: 0; }
+
+  .modal-fine {
+    margin-top: 12px;
+    font-size: 11px;
+    color: var(--text3);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 40px 0;
+    border-top: 1px solid var(--border);
+    text-align: center;
+  }
+
+  footer p {
+    font-size: 12px;
+    color: var(--text3);
+    line-height: 1.8;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 560px) {
+    .about-grid { grid-template-columns: 1fr; }
+    .product-header { flex-direction: column; gap: 16px; }
+    .product-price-block { text-align: left; }
+    .modal { padding: 32px 24px 28px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div style="position:relative; z-index:1; max-width:640px; margin:0 auto;">
+    <p class="hero-eyebrow display" style="font-style:italic; font-size:16px; letter-spacing:0.08em;">Катя, 25 лет — блог без лица</p>
+
+    <h1 class="hero-title display">
+      С нуля<br>до <em>200 тысяч</em><br>в месяц
+    </h1>
+
+    <p class="hero-subtitle-big display">через Instagram без лица</p>
+
+    <p class="hero-desc">
+      Система, которую ты строишь один раз — и она работает, пока ты спишь, путешествуешь или занимаешься чем-то другим. Никакой съёмки себя, никаких прямых эфиров.
+    </p>
+
+    <a href="#cta" class="hero-cta">Получить доступ к системе</a>
+    <p class="hero-note">1 490 ₽ — разовый платёж</p>
+  </div>
+
+  <div class="scroll-hint">
+    <span>читать</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section>
+  <div class="container">
+    <p class="section-label">Обо мне</p>
+    <h2 class="section-title display">Привет, я <em>Катя</em></h2>
+    <p class="section-body">
+      Мне 25. Я веду анонимный блог о заработке онлайн и женской мотивации — без съёмки себя, без публичности, без зависимости от того, как я выгляжу сегодня. Это работает. Это работает по-настоящему хорошо.
+    </p>
+
+    <div class="about-grid">
+      <div class="about-cell">
+        <p class="about-cell-label">Формат</p>
+        <p class="about-cell-value"><strong>Faceless-блог</strong> — без лица, без имени, без ограничений</p>
+      </div>
+      <div class="about-cell">
+        <p class="about-cell-label">Тематика</p>
+        <p class="about-cell-value">Заработок онлайн и женская мотивация</p>
+      </div>
+      <div class="about-cell">
+        <p class="about-cell-label">Инструмент</p>
+        <p class="about-cell-value">Instagram Reels + закрытый Telegram-канал</p>
+      </div>
+      <div class="about-cell">
+        <p class="about-cell-label">Результат</p>
+        <p class="about-cell-value"><strong>До 200 000 ₽</strong> в месяц без офиса и команды</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FACELESS -->
+<section>
+  <div class="container">
+    <p class="section-label">Что такое Faceless</p>
+    <h2 class="section-title display"><em>Faceless</em> — это свобода</h2>
+    <p class="section-body">
+      Ты создаёшь контент, который цепляет — но остаёшься анонимной. Никто не знает, как ты выглядишь. И это не мешает, а помогает: люди подписываются на идеи и пользу, а не на внешность.
+    </p>
+
+    <div class="faceless-intro">
+      <p>
+        Faceless-блог — это формат, где весь контент строится на тексте, голосе, анимации и видео без твоего лица. Ты можешь снимать руки, ноутбук, кофе, экран телефона — и это будет работать лучше, чем половина «фейс»-блогов.
+      </p>
+      <p>
+        Главное — <strong style="color:var(--accent); font-weight:400;">правильная система</strong>: один раз выстроенная воронка, контент, который привлекает нужных людей, и продукт, который продаётся сам. Именно это я и разбираю в своём закрытом канале.
+      </p>
+      <p>
+        Faceless освобождает от перфекционизма, страха камеры и зависимости от настроения. Ты не должна «выходить в сторис», когда не в ресурсе. Система работает — ты отдыхаешь.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- FUNNEL -->
+<section>
+  <div class="container">
+    <p class="section-label">Воронка</p>
+    <h2 class="section-title display">Как работает<br><em>система</em></h2>
+    <p class="section-body">
+      Три элемента, которые ты выстраиваешь один раз — и они продолжают работать без тебя.
+    </p>
+
+    <div class="funnel-steps">
+
+      <div class="funnel-step">
+        <div class="step-left">
+          <div class="step-num">I</div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-right">
+          <p class="step-tag">Трафик</p>
+          <h3 class="step-title display">Рилс, которые работают на тебя</h3>
+          <p class="step-body">
+            Короткие видео без твоего лица — это твой главный инструмент привлечения. Один хорошо снятый рилс может собирать просмотры и подписчиков месяцами. Я покажу структуру, которая стабильно даёт охваты, и форматы, которые цепляют именно в нише заработка и мотивации.
+          </p>
+        </div>
+      </div>
+
+      <div class="funnel-step">
+        <div class="step-left">
+          <div class="step-num">II</div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-right">
+          <p class="step-tag">Продукт</p>
+          <h3 class="step-title display">Продукт, который продаётся сам</h3>
+          <p class="step-body">
+            Цифровой продукт — это сердце системы. Ты создаёшь его один раз: гайд, закрытый канал, мини-курс. Дальше воронка приводит людей, они покупают — без твоего участия в каждой продаже. Никакого «продавать руками» в директе.
+          </p>
+        </div>
+      </div>
+
+      <div class="funnel-step">
+        <div class="step-left">
+          <div class="step-num">III</div>
+          <div style="flex:1;"></div>
+        </div>
+        <div class="step-right">
+          <p class="step-tag">Масштаб</p>
+          <h3 class="step-title display">Рост без потолка</h3>
+          <p class="step-body">
+            Когда базовая система выстроена, ты добавляешь новые форматы и продукты поверх. Блог масштабируется — доход растёт — нагрузка остаётся прежней. Именно к этому и ведёт пошаговый план внутри канала.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCT -->
+<section>
+  <div class="container">
+    <p class="section-label">Закрытый канал</p>
+    <h2 class="section-title display">Что внутри</h2>
+    <p class="section-body">
+      Всё, что нужно для запуска и роста faceless-блога — в одном месте, по шагам, с готовыми инструментами.
+    </p>
+
+    <div class="product-card">
+      <div class="product-header">
+        <div class="product-name display">
+          Закрытый Telegram-канал<br><em>«Система, которая работает за тебя»</em>
+        </div>
+        <div class="product-price-block">
+          <div class="product-price display">1 490 ₽</div>
+          <p class="product-price-label">разовый доступ навсегда</p>
+        </div>
+      </div>
+
+      <div class="product-body">
+        <p class="product-subtitle">Что ты получишь внутри</p>
+        <div class="product-items">
+
+          <div class="product-item">
+            <div class="product-item-icon">01</div>
+            <p class="product-item-text">
+              <strong>Пошаговый план запуска faceless-блога</strong> — от выбора ниши до первых продаж. Без воды, только конкретные действия с понятными результатами на каждом шаге.
+            </p>
+          </div>
+
+          <div class="product-item">
+            <div class="product-item-icon">02</div>
+            <p class="product-item-text">
+              <strong>Готовые промты для создания контента</strong> — пиши тексты, идеи для рилс и подписи к постам в несколько кликов. Больше не нужно сидеть и думать, о чём снимать.
+            </p>
+          </div>
+
+          <div class="product-item">
+            <div class="product-item-icon">03</div>
+            <p class="product-item-text">
+              <strong>Рабочие воронки продаж</strong> — схемы, которые работают именно в Instagram и Telegram. Ты видишь, как устроена система изнутри, и просто повторяешь её у себя.
+            </p>
+          </div>
+
+          <div class="product-item">
+            <div class="product-item-icon">04</div>
+            <p class="product-item-text">
+              <strong>Разборы реальных кейсов</strong> — как конкретные faceless-блогеры вышли на доход 100–200 тысяч рублей в месяц и что именно они делали на каждом этапе.
+            </p>
+          </div>
+
+          <div class="product-item">
+            <div class="product-item-icon">05</div>
+            <p class="product-item-text">
+              <strong>Сценарии рилс, которые цепляют</strong> — структуры видео, проверенные на нише заработка и мотивации. Берёшь шаблон — снимаешь — публикуешь.
+            </p>
+          </div>
+
+          <div class="product-item">
+            <div class="product-item-icon">06</div>
+            <p class="product-item-text">
+              <strong>Инструкция по созданию своего цифрового продукта</strong> — как упаковать знания в гайд, канал или мини-курс, чтобы он продавался без твоего участия в каждой продаже.
+            </p>
+          </div>
+
+          <div class="product-item">
+            <div class="product-item-icon">07</div>
+            <p class="product-item-text">
+              <strong>Обновления и новые материалы</strong> — канал живёт и пополняется. Один раз заплатила — получаешь всё новое без доплат.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="cta">
+  <div class="cta-wrap">
+    <p class="section-label" style="text-align:center;">Доступ к каналу</p>
+    <h2 class="section-title display" style="text-align:center;">Начни строить<br>свою <em>систему</em></h2>
+    <p style="font-size:14px; color:var(--text2); margin-bottom:8px;">разовый платёж, доступ навсегда</p>
+    <div class="cta-price-display display">1 490 ₽</div>
+    <p class="cta-price-sub">и больше не нужно придумывать, как зарабатывать онлайн</p>
+
+    <div id="robokassa-widget" style="margin: 0 auto; max-width: 400px;">
+      <script type="text/javascript" src="https://auth.robokassa.ru/Merchant/PaymentForm/FormSS.js?EncodedInvoiceId=_52SlCghFU-2Z6fOSZ7SyA"></script>
+    </div>
+    <p class="cta-secure">Безопасная оплата через Robokassa</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:1px; background:var(--border); border:1px solid var(--border); border-radius:4px; overflow:hidden; margin-bottom:32px; text-align:left;">
+      <div style="background:var(--bg3); padding:24px 28px;">
+        <p style="font-size:11px; letter-spacing:0.12em; text-transform:uppercase; color:var(--text3); margin-bottom:10px;">Контакты</p>
+        <p style="font-size:13px; color:var(--text2); margin-bottom:6px;">Email: <a href="mailto:permogorova02@bk.ru" style="color:var(--accent); text-decoration:none;">permogorova02@bk.ru</a></p>
+        <p style="font-size:13px; color:var(--text2);">Telegram: <a href="https://t.me/k_permogorova" style="color:var(--accent); text-decoration:none;">@k_permogorova</a></p>
+      </div>
+      <div style="background:var(--bg3); padding:24px 28px;">
+        <p style="font-size:11px; letter-spacing:0.12em; text-transform:uppercase; color:var(--text3); margin-bottom:10px;">Реквизиты</p>
+        <p style="font-size:13px; color:var(--text2); margin-bottom:4px;">Пермогорова Екатерина Александровна</p>
+        <p style="font-size:13px; color:var(--text2); margin-bottom:4px;">ИНН: 292203847399</p>
+        <p style="font-size:13px; color:var(--text2);">Самозанятый (налог на профессиональный доход)</p>
+      </div>
+      <div style="background:var(--bg3); padding:24px 28px;">
+        <p style="font-size:11px; letter-spacing:0.12em; text-transform:uppercase; color:var(--text3); margin-bottom:10px;">Возврат</p>
+        <p style="font-size:13px; color:var(--text2); line-height:1.7;">Возврат в течение 14 дней, если материал не был открыт. Пишите на <a href="mailto:permogorova02@bk.ru" style="color:var(--accent); text-decoration:none;">почту</a> с темой «Возврат гайда». Деньги вернутся за 3 рабочих дня.</p>
+      </div>
+    </div>
+
+    <p style="font-size:12px; color:var(--text3); line-height:2;">
+      © 2026 — Катя, faceless-блог о заработке онлайн<br>
+      <a href="https://t.me/+5D340eenclw0NjJi" style="color:var(--text3); text-decoration:none; border-bottom:1px solid var(--border2); padding-bottom:1px;">Telegram-канал</a>
+      &nbsp;·&nbsp;
+      <a href="oferta.html" style="color:var(--text3); text-decoration:none; border-bottom:1px solid var(--border2); padding-bottom:1px;">Публичная оферта</a>
+    </p>
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', function(e) {
+      e.preventDefault();
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+</script>
+</body>
+</html>
